@@ -11,7 +11,7 @@ jobs:
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v3
       - name: Build with Gradle
-        run: cd QuantInspect && gradle build --no-daemon
+        run: unzip -o *.zip && ls -la && cd QuantInspect && gradle build --no-daemon
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
