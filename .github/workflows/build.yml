@@ -14,7 +14,7 @@ jobs:
           distribution: 'temurin'
       - name: Unzip source
         run: unzip -o *.zip
-      - name: Build with Gradle
+      - name: ls -R | head -n 200
         run: GRADLEW=$(find . -name gradlew | head -n 1); chmod +x $GRADLEW; cd $(dirname $GRADLEW); ./gradlew build --no-daemon
       - name: Upload jar
         uses: actions/upload-artifact@v4
