@@ -15,10 +15,10 @@ jobs:
       - name: Unzip source
         run: unzip -o *.zip
       - name: Build with Gradle
-        run: cd QuasontInspect && chmod +x gradlew && ./gradlew build --no-daemon
+        run: GRADLEW=$(find . -name gradlew | head -n 1); chmod +x $GRADLEW; cd $(dirname $GRADLEW); ./gradlew build --no-daemon
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: quasontinspect-jar
-          path: QuasontInspect/build/libs/*.jar
+          path: '**/build/libs/*.jar'
 
