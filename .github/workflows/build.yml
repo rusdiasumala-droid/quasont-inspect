@@ -5,17 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-      - uses: gradle/actions/setup-gradle@v3
+      - name: Check before unzip
+        run: pwd && ls -la
       - name: Unzip source
-        run: unzip -o *.zip
-      - name: Build with Gradle
-        run: cd QuantInspect && gradle build --no-daemon
-      - name: Upload jar
-        uses: actions/upload-artifact@v4
-        with:
-          name: jar
-          path: QuantInspect/build/libs/*.jar
+        run: unzip -o *.zip; echo DONE
+      - name: Check after unzip
+        run: pwd && ls -la && ls -R | head -n 100
