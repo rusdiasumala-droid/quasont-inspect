@@ -11,7 +11,7 @@ jobs:
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v3
       - name: Build with Gradle
-        run: unzip -o *.zip && ls -la && cd Quant* && gradle build --no-daemon
+        run: unzip -o *.zip && DIR=$(find . -name build.gradle | head -n 1 | xargs dirname) && echo FOUND_DIR=$DIR && ls -la "$DIR" && gradle -p "$DIR" build --no-daemon
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
