@@ -9,8 +9,15 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v3
       - name: Unzip source
         run: unzip -o *.zip
-      - name: List files
-        run: ls -R | head -n 200
+      - name: Build with Gradle
+        run: gradle build --no-daemon
+        working-directory: QuantInspect
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: jar
+          path: QuantInspect/build/libs/*.jar
 
